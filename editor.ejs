@@ -1,0 +1,35 @@
+<section class="panel form-panel">
+    <h1><%= title %></h1>
+    <p class="note"><%= mode === 'profile'
+        ? 'Your availability controls whether your profile appears in a donor search.'
+        : 'Use a general location and fictional details for the demonstration.' %></p>
+    <form method="post" action="<%= mode === 'profile' ? '/profile' : '/requests' %>">
+        <input type="hidden" name="csrf" value="<%= csrf %>">
+        <label for="blood_group">Recorded blood group</label>
+        <select class="form-select" name="blood_group" id="blood_group" required>
+            <option value="">Select a group</option>
+            <% for (const group of groups) { %>
+                <option <%= group === values.blood_group ? 'selected' : '' %>><%= group %></option>
+            <% } %>
+        </select>
+        <label for="city">City</label>
+        <input class="form-control" id="city" name="city" value="<%= values.city || '' %>"
+            minlength="2" maxlength="60" required>
+        <label for="area">Area</label>
+        <input class="form-control" id="area" name="area" value="<%= values.area || '' %>"
+            minlength="2" maxlength="60" required>
+        <% if (mode === 'profile') { %>
+            <div class="form-check form-switch mt-3">
+                <input id="available" type="checkbox" class="form-check-input"
+                    name="available" <%= values.available ? 'checked' : '' %>>
+                <label class="form-check-label" for="available">Available to respond</label>
+            </div>
+        <% } else { %>
+            <label for="note">Note (optional)</label>
+            <textarea class="form-control" name="note" id="note" rows="3" maxlength="300"
+                aria-describedby="note-count"></textarea>
+            <p class="note" id="note-count">300 characters maximum</p>
+        <% } %>
+        <button class="btn btn-primary mt-3"><%= mode === 'profile' ? 'Save profile' : 'Publish request' %></button>
+    </form>
+</section>

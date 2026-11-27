@@ -1,0 +1,17 @@
+<h1>Notifications</h1>
+<% if (!items.length) { %><p class="panel">No notifications yet.</p><% } %>
+<% for (const item of items) { %>
+    <article class="panel list-card">
+        <div class="section-top">
+            <h2><%= item.message %></h2>
+            <span class="state"><%= item.read_status ? 'Read' : 'Unread' %></span>
+        </div>
+        <p class="note"><%= item.created_at %> UTC</p>
+        <% if (!item.read_status) { %>
+            <form action="/notifications/<%= item.id %>/read" method="post">
+                <input type="hidden" name="csrf" value="<%= csrf %>">
+                <button class="btn btn-sm btn-outline-secondary">Mark as read</button>
+            </form>
+        <% } %>
+    </article>
+<% } %>

@@ -1,0 +1,19 @@
+<h1>Dashboard</h1>
+<p class="intro">Welcome, <%= user.name %>.</p>
+<div class="stats">
+    <% for (const [label, total] of Object.entries(stats)) { %>
+        <div class="panel stat"><span><%= label %></span><strong><%= total %></strong></div>
+    <% } %>
+</div>
+<section class="panel mt-4">
+    <h2>Donor profile</h2>
+    <% if (profile) { %>
+        <p><span class="group"><%= profile.blood_group %></span>
+            <%= profile.area %>, <%= profile.city %> ·
+            <%= profile.available ? 'Available' : 'Unavailable' %></p>
+    <% } else { %><p>You can create a donor profile when you are ready to participate.</p><% } %>
+    <div class="actions">
+        <a class="btn btn-primary" href="/requests/new">Create request</a>
+        <a class="btn btn-outline-secondary" href="/profile">Manage donor profile</a>
+    </div>
+</section>

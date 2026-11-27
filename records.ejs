@@ -1,0 +1,27 @@
+<h1><%= title %></h1>
+<% if (tabs) { %><div class="report-links mb-3">
+    <a href="/admin">Summary</a>
+    <% for (const [slug, label] of Object.entries(tabs)) { %>
+        <a href="/admin/<%= slug %>"><%= label %></a>
+    <% } %>
+</div><% } %>
+<section class="panel">
+    <% if (!rows.length) { %><p class="mb-0">No records to display.</p>
+    <% } else { %>
+        <div class="table-responsive"><table class="table mb-0">
+            <thead><tr>
+                <% for (const column of Object.keys(rows[0])) { %>
+                    <th scope="col" class="text-capitalize"><%= column.replaceAll('_', ' ') %></th>
+                <% } %>
+            </tr></thead>
+            <tbody>
+                <% for (const row of rows) { %><tr>
+                    <% for (const value of Object.values(row)) { %>
+                        <td><%= value %></td>
+                    <% } %>
+                </tr><% } %>
+            </tbody>
+        </table></div>
+        <p class="note mt-2 mb-0">Timestamps use UTC.</p>
+    <% } %>
+</section>

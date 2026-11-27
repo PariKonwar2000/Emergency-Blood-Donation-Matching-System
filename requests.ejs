@@ -1,0 +1,16 @@
+<div class="section-top">
+    <h1>My requests</h1>
+    <a class="btn btn-primary" href="/requests/new">Create request</a>
+</div>
+<% if (!requests.length) { %><p class="panel">You have no requests yet.</p><% } %>
+<% for (const request of requests) { %>
+    <article class="panel list-card">
+        <div class="section-top">
+            <h2><a href="/requests/<%= request.id %>">Request #<%= request.id %></a></h2>
+            <span class="state"><%= request.status.replace('_', ' ') %></span>
+        </div>
+        <p><span class="group"><%= request.blood_group %></span>
+            <%= request.area %>, <%= request.city %></p>
+        <p class="note mb-0"><%= request.responses %> response(s) · Created <%= request.created_at %> UTC</p>
+    </article>
+<% } %>

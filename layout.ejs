@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= title %> | Blood Match</title>
+    <link rel="stylesheet" href="/vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/site.css">
+    <script src="/static/forms.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="brand" href="/"><span aria-hidden="true">✚</span> Blood Match</a>
+        <% if (user) { %>
+            <div class="account">
+                <span><%= user.name %></span>
+                <form action="/logout" method="post">
+                    <input type="hidden" name="csrf" value="<%= csrf %>">
+                    <button class="btn btn-sm btn-outline-secondary">Sign out</button>
+                </form>
+            </div>
+        <% } else { %>
+            <a class="btn btn-sm btn-outline-secondary" href="/login">Sign in</a>
+        <% } %>
+    </div>
+</header>
+<div class="container shell <%= user ? 'signed-in' : '' %>">
+    <% if (user) { %>
+        <nav aria-label="Project navigation">
+            <% const links = {
+                '/dashboard': 'Dashboard', '/requests': 'My requests',
+                '/requests/new': 'Create request', '/profile': 'Donor profile',
+                '/matching': 'Matching requests', '/responses': 'My responses',
+                '/notifications': 'Notifications'
+            };
+            if (user.role === 'ADMIN') links['/admin'] = 'Administration';
+            for (const [path, label] of Object.entries(links)) { %>
+                <a class="<%= current === path ? 'active' : '' %>" href="<%= path %>"
+                    <% if (current === path) { %> aria-current="page" <% } %>><%= label %></a>
+            <% } %>
+        </nav>
+    <% } %>
+    <main id="main">
+        <% if (flash) { %><div class="alert alert-success" role="status"><%= flash %></div><% } %>
+        <%- include(view) %>
+    </main>
+</div>
+<footer class="container">BCSP-064 academic prototype · Fictional data only</footer>
+</body>
+</html>

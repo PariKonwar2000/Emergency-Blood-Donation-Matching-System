@@ -1,0 +1,16 @@
+<h1>Administration</h1>
+<p class="intro">Review sample records and activity totals.</p>
+<div class="stats">
+    <% for (const [label, total] of Object.entries(counts)) { %>
+        <div class="panel stat"><span class="text-capitalize"><%= label %></span>
+            <strong><%= total %></strong></div>
+    <% } %>
+</div>
+<section class="panel mt-4">
+    <h2>Reports</h2>
+    <div class="report-links">
+        <% for (const [slug, label] of Object.entries(sections)) { %>
+            <a href="/admin/<%= slug %>"><%= label %></a>
+        <% } %>
+    </div>
+</section>

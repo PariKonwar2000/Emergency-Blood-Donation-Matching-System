@@ -1,0 +1,24 @@
+<section class="panel form-panel">
+    <h1><%= title %></h1>
+    <form method="post" action="/<%= mode %>">
+        <input type="hidden" name="csrf" value="<%= csrf %>">
+        <% if (mode === 'register') { %>
+            <label for="name">Full name</label>
+            <input id="name" class="form-control" name="name" autocomplete="name"
+                minlength="2" maxlength="80" required>
+        <% } %>
+        <label for="email">Email</label>
+        <input id="email" class="form-control" type="email" name="email"
+            autocomplete="username" maxlength="120" required>
+        <label for="password">Password</label>
+        <input id="password" class="form-control" type="password" name="password"
+            autocomplete="<%= mode === 'register' ? 'new-password' : 'current-password' %>"
+            <%= mode === 'register' ? 'minlength=10' : '' %> maxlength="128" required>
+        <% if (mode === 'register') { %><p class="note">Use at least 10 characters and fictional contact information.</p><% } %>
+        <button class="btn btn-primary mt-3"><%= title %></button>
+    </form>
+    <p class="mt-3 mb-0">
+        <% if (mode === 'register') { %><a href="/login">Already registered? Sign in</a>
+        <% } else { %><a href="/register">Create an account</a><% } %>
+    </p>
+</section>

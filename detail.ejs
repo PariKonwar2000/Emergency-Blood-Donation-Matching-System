@@ -1,0 +1,50 @@
+<div class="section-top"><h1><%= title %></h1>
+    <span class="state"><%= request.status.replace('_', ' ') %></span>
+</div>
+<section class="panel">
+    <h2>Request details</h2>
+    <p><span class="group"><%= request.blood_group %></span>
+        <%= request.area %>, <%= request.city %></p>
+    <% if (request.note) { %><p><%= request.note %></p><% } %>
+    <p class="note">Updated <%= request.updated_at %> UTC</p>
+    <% if (statuses.length) { %>
+        <form action="/requests/<%= request.id %>/status" method="post">
+            <input type="hidden" name="csrf" value="<%= csrf %>">
+            <label for="status">Change status</label>
+            <div class="actions">
+                <select id="status" class="form-select status-select" name="status" required>
+                    <option value="">Select next status</option>
+                    <% for (const status of statuses) { %>
+                        <option value="<%= status %>"><%= status.replace('_', ' ') %></option>
+                    <% } %>
+                </select>
+                <button class="btn btn-outline-secondary">Update</button>
+            </div>
+        </form>
+    <% } %>
+</section>
+<% if (request.status === 'OPEN') { %>
+    <section class="panel mt-3">
+        <h2>Possible donors</h2>
+        <p class="note">Ordered by same city and area, same city, then other cities.</p>
+        <% if (!candidates.length) { %><p class="mb-0">No available profiles match this request.</p><% } %>
+        <% if (candidates.length) { %>
+            <div class="table-responsive"><table class="table mb-0">
+                <thead><tr><th scope="col">Name</th><th scope="col">Area</th><th scope="col">City</th></tr></thead>
+                <tbody>
+                    <% for (const donor of candidates) { %>
+                        <tr><td><%= donor.name %></td><td><%= donor.area %></td><td><%= donor.city %></td></tr>
+                    <% } %>
+                </tbody>
+            </table></div>
+        <% } %>
+    </section>
+<% } %>
+<section class="panel mt-3">
+    <h2>Donor responses</h2>
+    <% if (!responses.length) { %><p class="mb-0">No responses recorded yet.</p><% } %>
+    <% for (const row of responses) { %>
+        <p class="record"><strong><%= row.name %></strong> · <%= row.response %>
+            <span class="note"> · <%= row.responded_at %> UTC</span></p>
+    <% } %>
+</section>
