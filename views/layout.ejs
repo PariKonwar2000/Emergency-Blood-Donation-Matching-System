@@ -28,7 +28,7 @@
 </header>
 <div class="container shell <%= user ? 'signed-in' : '' %>">
     <% if (user) { %>
-        <nav aria-label="Project navigation">
+        <nav class="workspace-nav" aria-label="Project navigation">
             <% const links = {
                 '/dashboard': 'Dashboard', '/requests': 'My requests',
                 '/requests/new': 'Create request', '/profile': 'Donor profile',
@@ -36,9 +36,13 @@
                 '/notifications': 'Notifications'
             };
             if (user.role === 'ADMIN') links['/admin'] = 'Administration';
-            for (const [path, label] of Object.entries(links)) { %>
-                <a class="<%= current === path ? 'active' : '' %>" href="<%= path %>"
-                    <% if (current === path) { %> aria-current="page" <% } %>><%= label %></a>
+            for (const [path, label] of Object.entries(links)) {
+                const active = current === path ||
+                    (path === '/requests' && current.startsWith('/requests/') && current !== '/requests/new') ||
+                    (path === '/admin' && current.startsWith('/admin/'));
+            %>
+                <a class="<%= active ? 'active' : '' %>" href="<%= path %>"
+                    <% if (active) { %> aria-current="page" <% } %>><%= label %></a>
             <% } %>
         </nav>
     <% } %>

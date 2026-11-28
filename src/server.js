@@ -100,12 +100,18 @@ function createApp(db, { secureCookies = secure } = {}) {
 
     app.get('/dashboard', member, (req, res) => {
         const profile = data.profile(req.user.id);
-        const stats = {
-            'My requests': data.myRequests(req.user.id).length,
-            'Matching requests': data.matchingRequests(profile).length,
-            'Unread notifications': data.inbox(req.user.id).filter(item => !item.read_status).length
-        };
-        page(res, 'dashboard', 'Dashboard', { profile, stats });
+        const requests = data.myRequests(req.user.id);
+        const inbox = data.inbox(req.user.id);
+        const openRequests = requests.filter(request => request.status === 'OPEN');
+        const stats = [
+            { label: 'My open requests', total: openRequests.length, path: '/requests' },
+            { label: 'Matching requests', total: data.matchingRequests(profile).length, path: '/matching' },
+            { label: 'Unread notifications', total: inbox.filter(item => !item.read_status).length,
+                path: '/notifications' }
+        ];
+        page(res, 'dashboard', 'Operations dashboard', {
+            profile, stats, openRequests: openRequests.slice(0, 5), activity: inbox.slice(0, 4)
+        });
     });
 
     app.get('/profile', member, (req, res) => {
