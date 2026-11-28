@@ -29,17 +29,13 @@ a:hover { color: var(--accent); }
 .header-inner, .section-top { justify-content: space-between; }
 .header-inner { min-height: 68px; }
 .account { font-size: .9rem; }
-.brand, .brand:hover { font-size: 1.25rem; font-weight: 750; color: #fff; text-decoration: none; }
-.brand span {
-    display: inline-grid;
-    place-items: center;
-    width: 32px;
-    height: 32px;
-    color: white;
-    background: var(--accent);
+.brand {
+    display: inline-flex;
+    flex-shrink: 0;
+    background: #fff;
     border-radius: 9px;
-    margin-right: .35rem;
 }
+.brand img { display: block; width: 158px; height: auto; }
 .shell { min-height: calc(100vh - 142px); padding-block: 2rem; }
 .signed-in { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 1.65rem; }
 .workspace-nav {
