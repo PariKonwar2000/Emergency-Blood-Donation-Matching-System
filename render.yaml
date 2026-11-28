@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: blood-match
+    runtime: node
+    plan: free
+    branch: main
+    buildCommand: npm ci
+    startCommand: npm run seed -- --if-empty && npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "24.16.0"
+      - key: HOST
+        value: "0.0.0.0"
+      - key: SECURE_COOKIE
+        value: "1"

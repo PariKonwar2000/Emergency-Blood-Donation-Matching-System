@@ -226,9 +226,10 @@ function createApp(db, { secureCookies = secure } = {}) {
 
 if (require.main === module) {
     const port = Number(process.env.PORT || 3000);
+    const host = process.env.HOST || '127.0.0.1';
     const db = openDatabase();
-    const server = createApp(db).listen(port, '127.0.0.1', () => {
-        console.log(`Blood Match is available at http://127.0.0.1:${port}`);
+    const server = createApp(db).listen(port, host, () => {
+        console.log(`Blood Match is listening on http://${host}:${port}`);
     });
     for (const signal of ['SIGINT', 'SIGTERM']) {
         process.once(signal, () => server.close(() => db.close()));

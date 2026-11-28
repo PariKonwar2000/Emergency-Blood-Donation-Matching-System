@@ -9,8 +9,9 @@ async function seed() {
     const data = store(db);
 
     try {
-        transaction(db, () => {
+        const seeded = transaction(db, () => {
             if (data.counts().users) {
+                if (process.argv.includes('--if-empty')) return false;
                 throw new Error('Seeding requires an empty database. Use a fresh DB_FILE for a separate demo.');
             }
 
@@ -50,8 +51,9 @@ async function seed() {
             data.createRequest(ids.get('requester'), {
                 blood_group: 'O+', city: 'Tezpur', area: 'Bam Parbatia'
             }, 'Fictional request used to demonstrate a different city.');
+            return true;
         });
-        console.log('Demo accounts created. See README.md for the sign-in details.');
+        if (seeded) console.log('Demo accounts created. See README.md for the sign-in details.');
     } finally {
         db.close();
     }
